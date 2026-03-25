@@ -1,0 +1,72 @@
+/* 🌙 Dark Theme Background */
+body {
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+  font-family: 'Segoe UI', sans-serif;
+  color: #fff;
+}
+
+/* 🧊 Glass Effect Card */
+.card-custom {
+  background: rgba(255, 255, 255, 0.08);
+  backdrop-filter: blur(10px);
+  border-radius: 15px;
+  box-shadow: 0 8px 30px rgba(0,0,0,0.3);
+  padding: 20px;
+  transition: 0.3s;
+}
+
+/* ✨ Hover Lift */
+.card-custom:hover {
+  transform: translateY(-5px);
+}
+
+/* 🧾 Form Inputs */
+.form-control {
+  background: rgba(255,255,255,0.1);
+  border: none;
+  color: #fff;
+}
+
+.form-control::placeholder {
+  color: #ccc;
+}
+
+/* 🔵 Button Style */
+.btn-primary {
+  background: #00c6ff;
+  border: none;
+  transition: 0.3s;
+}
+
+.btn-primary:hover {
+  background: #0072ff;
+}
+
+/* 🔴 Delete Button */
+.btn-danger {
+  background: #ff4b2b;
+  border: none;
+}
+
+.btn-danger:hover {
+  background: #ff0000;
+}
+
+/* 🧱 Grid Cards */
+.password-card {
+  margin-top: 15px;
+  padding: 15px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.05);
+  transition: 0.3s;
+}
+
+.password-card:hover {
+  transform: scale(1.03);
+}
+
+/* 🔐 Title */
+h1 {
+  font-weight: bold;
+  letter-spacing: 1px;
+}

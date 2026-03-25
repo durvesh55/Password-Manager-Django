@@ -1,0 +1,84 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Password Manager</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+</head>
+
+<body class="bg-dark text-white">
+
+<div class="container mt-5">
+
+    <h1 class="mb-4">🔐 Password Manager</h1>
+
+    <!-- FORM -->
+    <div class="card-custom">
+        <form method="POST">
+            {% csrf_token %}
+
+            <input class="form-control mb-3" type="text" name="website" placeholder="Website" required>
+            <input class="form-control mb-3" type="text" name="username" placeholder="Username" required>
+            <input class="form-control mb-3" type="text" name="password" placeholder="Password" required>
+
+            <button class="btn btn-primary">Save</button>
+            <button class="btn btn-outline-light btn-sm mt-2" onclick="copyText('{{ item.password }}')">
+    Copy
+</button>
+        </form>
+    </div>
+
+    <hr>
+
+    <!-- DATA -->
+    <h3>Saved Passwords</h3>
+
+    <div class="row">
+        {% for item in data %}
+        <div class="col-md-4">
+            <div class="password-card">
+
+                <h5>{{ item.website }}</h5>
+                <p>{{ item.username }}</p>
+                <p>
+                        <span id="pass{{ item.id }}">••••••••</span>
+
+                        <button class="btn btn-sm btn-outline-light ms-2"
+                                onclick="togglePassword('{{ item.id }}', '{{ item.password }}')">
+                            👁
+                        </button>
+                </p>
+
+                <a href="/delete/{{ item.id }}" class="btn btn-danger btn-sm">Delete</a>
+
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+
+</div>
+
+<script>
+function copyText(text) {
+    navigator.clipboard.writeText(text);
+    alert("Password copied!");
+}
+</script>
+
+<script>
+function togglePassword(id, realPassword) {
+    const el = document.getElementById("pass" + id);
+
+    if (el.innerText === "••••••••") {
+        el.innerText = realPassword;
+    } else {
+        el.innerText = "••••••••";
+    }
+}
+</script>
+
+</body>
+</html>
